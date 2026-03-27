@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>靈魂星球測驗 — 你的專屬靈魂星球是什麼？ | Tool-Maker</title>
+  <meta name="description" content="收到來自宇宙的神秘邀請函，登陸你的專屬靈魂星球！4 道趣味心理測驗題，探索你的造物主人格與隱藏性格特質。免費測試，立即開始！" />
+  <meta property="og:title" content="靈魂星球測驗 — 你的專屬靈魂星球是什麼？" />
+  <meta property="og:description" content="收到來自宇宙的神秘邀請函！4 道心理測驗，揭開你的靈魂星球。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="./assets/og-image.webp" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:locale" content="zh_TW" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="靈魂星球測驗 — 你的專屬靈魂星球是什麼？" />
+  <meta name="twitter:description" content="4 道心理測驗，揭開你的靈魂星球。立即免費測試！" />
+  <meta name="twitter:image" content="./assets/og-image.webp" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+
+  <!-- Header Ad -->
+  <header>
+    <div class="ad-slot ad-slot--header" data-ad-slot="header" aria-label="Advertisement"></div>
+  </header>
+
+  <main class="tool-layout">
+    <section class="tool-content" id="tool-main">
+
+      <!-- 開始畫面 -->
+      <div id="screen-start" class="screen active">
+        <div class="hero-planet">
+          <div class="hero-planet-ring"></div>
+        </div>
+        <h1 class="tool-title">靈魂星球測驗</h1>
+        <p class="tool-subtitle">你的專屬靈魂星球，是什麼樣子？</p>
+        <p class="tool-description">收到了一封來自宇宙的神秘邀請函<br>前往專屬靈魂星球的單程旅行即將啟程</p>
+        <button id="btn-start" class="btn-primary" onclick="startQuiz()">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>
+          </svg> 啟程探索
+        </button>
+        <p class="hint">約 2 分鐘 · 7 道題目 · 憑直覺回答</p>
+      </div>
+
+      <!-- 題目畫面 -->
+      <div id="screen-quiz" class="screen">
+        <div class="progress-bar">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+        <div class="question-counter">
+          <span id="q-current">1</span> / <span id="q-total">4</span>
+        </div>
+        <div class="question-illustration-wrap">
+          <img id="question-illustration" class="question-illustration"
+               alt="題目情境" loading="eager" />
+        </div>
+        <h2 id="question-text" class="question-text"></h2>
+        <div id="options-container" class="options-container"></div>
+      </div>
+
+      <!-- 計算中畫面 -->
+      <div id="screen-loading" class="screen">
+        <div class="loading-ship">
+          <div class="ship-body"></div>
+          <div class="ship-trail"></div>
+        </div>
+        <p class="loading-text">正在穿越星際，到達你的靈魂星球...</p>
+      </div>
+
+      <!-- 結果畫面 -->
+      <div id="screen-result" class="screen">
+        <div id="result-card" class="result-card">
+          <img id="result-image" class="result-image" alt="你的靈魂星球" />
+          <div class="result-body">
+            <p class="result-label">你的靈魂星球是</p>
+            <h2 id="result-title" class="result-title"></h2>
+            <p id="result-subtitle" class="result-subtitle"></p>
+            <p id="result-desc" class="result-desc"></p>
+            <div id="result-traits" class="result-traits"></div>
+          </div>
+        </div>
+        <div class="dimension-bars" id="dimension-bars"></div>
+        <div class="result-actions">
+          <button class="btn-primary" onclick="shareResult()">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="22" y1="2" x2="11" y2="13"/>
+              <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+            </svg> 分享結果
+          </button>
+          <button class="btn-secondary" onclick="restartQuiz()">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="23 4 23 10 17 10"/>
+              <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+            </svg> 重新測驗
+          </button>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- Sidebar Ad -->
+    <aside class="tool-sidebar">
+      <div class="ad-slot ad-slot--sidebar" data-ad-slot="sidebar" aria-label="Advertisement"></div>
+    </aside>
+  </main>
+
+  <!-- Footer Ad -->
+  <footer>
+    <div class="ad-slot ad-slot--footer" data-ad-slot="footer" aria-label="Advertisement"></div>
+  </footer>
+
+  <script src="./main.js"></script>
+  <script src="./ads/ad-loader.js"></script>
+</body>
+</html>
